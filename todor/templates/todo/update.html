@@ -1,0 +1,34 @@
+{% extends 'base.html'%} <!-- heredacion de la plantilla base -->
+
+
+{% block content %} 
+<section class="container-sm"> <!-- esta seccion contendra el formulario para crear una nueva tarea -->
+    <h3 class="text-center mt-3 mb-3">{% block title %} Editar tarea {% endblock %}</h3> <!-- titulo del formulario -->
+    <form action="" method="post"> <!-- formulario para crear una nueva tarea y el method post -->
+
+        <div class="form-group"> <!-- div para agrupar los campos del formulario -->
+            <label for="title">Titulo</label> <!-- etiqueta para el campo de titulo -->
+            <input type="text" class="form-control" id="title" name="title" required value="{{todo.title}}"> <!-- campo de texto para el titulo de la tarea, el required es para que sea obligatorio -->
+        </div>
+        
+        <div class="form-group">
+            <label for="title">Descripcion</label> <!-- etiqueta para el campo de titulo -->
+            <textarea class="form-control" id="desc" name="desc" rows="3">{{ todo.desc }}</textarea> <!-- {{todo.desc}} se traera el dato que donde se selcciona para actualizacion y asi se sabra que dato tiene y como se podria cambiar de igual manera lo tiene los otros campos -->
+        </div>
+
+        <br>
+
+        <div class="form-group">
+            <label for="state">Completado</label> <!-- etiqueta para el campo de completado -->
+        <input class="form-check-input" type="checkbox" name="state" id="state" {% if todo.state == true %} checked {% endif%}> <!-- campo de checkbox para indicar si la tarea esta completada o no, el {% if todo.state == true %} checked {%endif%} es para que si la tarea esta completada se marque el checkbox -->
+        </div>
+
+        <br> <!-- salto de linea para separar los campos del formulario -->
+
+        <div class="text-center"> <!-- div para centrar el boton de enviar -->
+            <input type="submit" class="btn btn-primary" value="Guardar"> <!-- boton para enviar el formulario, el class btn-primary es para darle un estilo al boton -->
+            <a href="{{ url_for('todo.index') }}" class="btn btn-secondary">Cancelar</a> <!-- boton para cancelar y volver a la lista de tareas, el url_for es para generar la url de la ruta index de las tareas -->
+        </div>
+    </form>
+</section>
+{% endblock %}

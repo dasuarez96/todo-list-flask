@@ -1,0 +1,47 @@
+{% extends 'base.html'%} 
+
+{% block content %}
+<section class="container-fluid">  <!--esta seccion contendra tada la tabla donde se mostraran el cuadro de las tereas--> 
+    <nav class="navbar">  
+        <h1>{% block title %} lista de tareas {% endblock %}</h1>
+        <a href="{{url_for('todo.create')}}" class="btn btn-success">Nuevo</a> <!--el boton nuevo es para agregar una nueva tarea para direccionar en el boton se utiliza de la siguiente manera href="{{url_for('todo.create')}}" donde se lleva la direccion a la carpeta de todo y se busca el archivo create.html-->
+    </nav>
+
+    <table class="table"> <!--la tabla es donde se mostraran las tareas, el thead es la parte de la tabla donde se mostraran los titulos de las columnas-->
+        <thead> 
+            <tr> 
+                <th class="col">Tareas</th> <!--el th es el titulo de la columna, el class="col" es para darle un estilo a la columna-->
+                <th class="col">Estado</th> 
+                <th class="col" colspan="2">Opciones</th> <!--el colspan="2" permite que se unan dos columnas en una sola-->
+            </tr> 
+        </thead>
+
+        <tbody> <!--el tbody es la parte del cuerpo de la tabla donde se mostraran las teras-->
+            {% for todo in todos | reverse %} <!--el for es para recorrer las tareas que se encuentran en la base de datos de la variable todo en la variable todos el revers es para que se revierta y que la ultima tarea que hallamos registrado se muestre de primera y viserversa que la primera tarea sea la ultima-->
+            {% if g.user.id == todo.create_by%} <!--g.user.id es el id del usuario que esta conectado y todo.create_by es el id del usuario que creo la tarea, si son iguales se mostrara la tarea-->
+            <tr> 
+                <td> <!--el td es la parte de la tabla donde se mostraran los datos de las tareas-->
+                    <h5>{{todo.title}}</h5>
+                    <p>{{todo.desc}}</p>
+                </td>
+                <td>
+                    {% if todo.state == false %} <!--el if con el todo.state es para verificar si la tarea esta completada o no, si es falso se mostrara el texto pendiente-->
+                    <span class="text-warning">incompleto</span> <!--el text-warning es para darle un color amarillo al texto pendiente-->
+                    {% else %} <!--si la tarea esta completada se mostrara el texto completado-->
+                    <span class="text-success">completado</span> <!--el text-success es para darle un color verde al texto completado-->
+                    {% endif %}
+                </td> 
+                <td>
+                    <a href="{{url_for('todo.update', id = todo.id)}}" class="btn btn-info btn-sm">Editar</a> <!--el btn-sm es para darle un tamaño pequeño al boton-->
+                </td>
+                <td>
+                    <a href=" {{url_for('todo.delete', id = todo.id)}}" class="btn btn-danger btn-sm">Eliminar</a> <!--el btn-danger es para darle un color rojo al boton de eliminar, con esta etiqueta href=" {{url_for('todo.delete', id = todo.id)}}" redirecionamos a el metodo que queremos que ocurra cuando le damos click al boton-->
+                </td>
+            </tr>
+            {% endif %}
+            {% endfor %} <!--el endfor es para cerrar el for-->
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}

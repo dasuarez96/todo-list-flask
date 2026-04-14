@@ -1,0 +1,35 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center"> 
+        <div class="dol-sm-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="text-center">{% block title %}Iniciar sesion{% endblock %}</h2> 
+                </div>
+                <div class="card-body">
+                    <form action="" method="post">
+                        <div class="form-group"> <!--# Aquí se define el campo de nombre de usuario -->
+                            <label for="username">Nombre de usuario</label>
+                            <input type="text" class="form-control" id="username" name="username" required> <!--required minlength="4" maxlength="20" esto es lo que significa que el campo es obligatorio y que debe tener entre 4 y 20 caracteres. -->
+                        </div>
+
+                        <div class="form-group"> <!--Aquí se define el campo de contraseña -->
+                            <label for="password">Contraseña</label> 
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+
+                        <br>
+
+                        <div class="text-center">
+                            <input type="submit" class="btn btn-primary mt-3" value="Iniciar sesion">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
